@@ -10,10 +10,10 @@ Machine details:
  - only port 22 is exposed
 
 For security reasons deployed app is hosted only on localhost on port 8080. In order to make local tests use ssh port forwarding.
-Following command opens local port 48080 (as in some circumstances your OS may prevent you from opening 8080) and makes a tunnel to port 8080 served on localhost interface on remote machine in C3 cloud:
+Following command opens local port 48080 (as in some circumstances your OS may prevent you from opening 8080) and makes a tunnel to port 8080 served on localhost interface on the remote machine in C3 cloud. Also opens local port 5000 and tunnels it to 30.30.30.8:5000 in the remote network to access backend:
 
 ```
-ssh -L 48080:127.0.0.1:8080 ubuntu@149.156.182.181
+ssh -L 48080:127.0.0.1:8080 -L 5000:30.30.30.8:5000 ubuntu@149.156.182.181
 ```
 
 To test UI point your web browser to http://127.0.0.1:48080 (note http instead of https!).
