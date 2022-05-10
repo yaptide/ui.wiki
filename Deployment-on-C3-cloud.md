@@ -5,6 +5,7 @@ For details see github actions config: https://github.com/yaptide/ui/blob/master
 
 Machine details:
  - IP 149.156.182.181
+ - FQDN? yaptide.c3.plgrid.pl
  - username ubuntu
  - deployment directory `/home/ubuntu`
  - only port 22 is exposed
