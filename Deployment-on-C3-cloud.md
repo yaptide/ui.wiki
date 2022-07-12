@@ -34,7 +34,7 @@ Clone the UI repository:
 git clone --recurse-submodules -j2 https://github.com/yaptide/ui.git
 ```
 
-Switch to some branch/commit hash. If you use Visual Studio Code for these purposes, following commands will start the application and you may access it via http://localhost:3000
+Switch to some branch/commit hash. If you use Visual Studio Code for these purposes, following commands will start the application and it is accessable on http://localhost:3000
 
 ```
 npm install
