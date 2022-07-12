@@ -21,11 +21,6 @@ To test UI point your web browser to http://localhost:48080 (note http instead o
 
 # Testing instances for branches and temporary commits
 
-This will open port 30000 on localhost (so you could use http://localhost:30000 in your web browser) and bind it to port 20000 on C3 frontend machine
-```
-ssh -L 30000:127.0.0.1:3000 -L 5000:30.30.30.8:5000 ubuntu@149.156.182.181
-```
-
 Go to `/home/ubuntu/testing`
 
 Clone the UI repository:
