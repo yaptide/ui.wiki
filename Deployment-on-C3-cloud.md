@@ -31,5 +31,7 @@ Go to `/home/ubuntu/testing`, clone the UI repository, and switch to some branch
 You also need to start a container with NGINX on port 20000 on the C3 frontend machine:
 
 ```
+npm install
+npm run build
 docker run --name yaptide-nginx-testing -p 20000:80 -v $PWD/build:/usr/share/nginx/html:ro -d nginx
 ```
