@@ -26,13 +26,18 @@ This will open port 30000 on localhost (so you could use http://localhost:30000 
 ssh -L 30000:127.0.0.1:3000 -L 5000:30.30.30.8:5000 ubuntu@149.156.182.181
 ```
 
-Go to `/home/ubuntu/testing`, clone the UI repository, and switch to some branch/commit hash.
+Go to `/home/ubuntu/testing`
 
-You also need to start a container with NGINX on port 20000 on the C3 frontend machine:
+Clone the UI repository:
+
+```
+git clone --recurse-submodules -j2 https://github.com/yaptide/ui.git
+```
+
+Switch to some branch/commit hash. If you use Visual Studio Code for these purposes, following commands will start the application and you may access it via http://localhost:3000
 
 ```
 npm install
 npm run build
 npm run start
-docker run --name yaptide-nginx-testing -p 20000:80 -v $PWD/build:/usr/share/nginx/html:ro -d nginx
 ```
