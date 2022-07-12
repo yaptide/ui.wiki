@@ -8,13 +8,28 @@ Machine details:
  - FQDN? yaptide.c3.plgrid.pl
  - username ubuntu
  - deployment directory `/home/ubuntu`
- - only port 22 is exposed
+ - only port 22 (SSH) is exposed
 
 For security reasons deployed app is hosted only on localhost on port 8080. In order to make local tests use ssh port forwarding.
-Following command opens local port 48080 (as in some circumstances your OS may prevent you from opening 8080) and makes a tunnel to port 8080 served on localhost interface on the remote machine in C3 cloud. Also opens local port 5000 and tunnels it to 30.30.30.8:5000 in the remote network to access backend:
+Following command opens local port 48080 (as in some circumstances your OS may prevent you from opening 8080) and makes a tunnel to port 8080 served on the localhost interface on the remote machine in C3 cloud. Also opens local port 5000 and tunnels it to 30.30.30.8:5000 in the remote network to access the backend:
 
 ```
 ssh -L 48080:127.0.0.1:8080 -L 5000:30.30.30.8:5000 ubuntu@149.156.182.181
 ```
 
 To test UI point your web browser to http://localhost:48080 (note http instead of https!).
+
+# Testing instances for branches and temporary commits
+
+This will open port 30000 on localhost (so you could use http://localhost:30000 in your web browser) and bind it to port 20000 on C3 frontend machine
+```
+ssh -L 30000:127.0.0.1:20000 -L 5000:30.30.30.8:5000 ubuntu@149.156.182.181
+```
+
+Go to `/home/ubuntu/testing`, clone the UI repository, and switch to some branch/commit hash.
+
+You also need to start a container with NGINX on port 20000 on the C3 frontend machine:
+
+```
+docker run --name yaptide-nginx-testing -p 20000:80 -v $PWD/build:/usr/share/nginx/html:ro -d nginx
+```
