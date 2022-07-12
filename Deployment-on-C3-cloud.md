@@ -19,7 +19,7 @@ ssh -L 48080:127.0.0.1:8080 -L 5000:30.30.30.8:5000 ubuntu@149.156.182.181
 
 To test UI point your web browser to http://localhost:48080 (note http instead of https!).
 
-# Testing instances for branches and temporary commits
+# Development for branches and temporary commits
 
 Go to `/home/ubuntu/testing`
 
@@ -35,4 +35,14 @@ Switch to some branch/commit hash. If you use Visual Studio Code for these purpo
 npm install
 npm run build
 npm run start
+```
+
+# Testing instance for branches and temporary commits
+
+```
+ssh -L 30000:127.0.0.1:20000 -L 5000:30.30.30.8:5000 ubuntu@149.156.182.181
+```
+
+```
+docker run --name yaptide-nginx -p 20000:80 -v $PWD/build:/usr/share/nginx/html:ro -d nginx
 ```
