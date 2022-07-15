@@ -44,5 +44,5 @@ ssh -L 30000:127.0.0.1:20000 -L 5000:30.30.30.8:5000 ubuntu@149.156.182.181
 ```
 
 ```
-docker run --name yaptide-nginx -p 20000:80 -v $PWD/build:/usr/share/nginx/html:ro -d nginx
+docker run --name yaptide-nginx-testing -p 20000:80 -v $PWD/build:/usr/share/nginx/html:ro -d nginx
 ```
